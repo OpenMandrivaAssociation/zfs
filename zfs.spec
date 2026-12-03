@@ -94,7 +94,10 @@ sed -i 's/\$SED -nri~/sed -nri~/' configure.ac
 #autoreconf
 # lld drops the zfs_tunables section that only the start and stop symbols reference.
 export LDFLAGS="$LDFLAGS -Wl,-z,nostart-stop-gc"
+# /etc/lsb-release matches before /etc/redhat-release, so the init config
+# would land in /etc/default and the unit files would read that path.
 %configure \
+	--with-vendor=redhat \
 	--sbindir=/sbin \
 	--libexecdir=%_libexecdir \
 	--with-config=user \
@@ -170,8 +173,9 @@ fi
 %files utils
 %{_datadir}/doc/%name-utils-%version
 %dir %{_sysconfdir}/%name
-%{_sysconfdir}/sudoers.d/zfs
-%{_sysconfdir}/sysconfig/zfs
+%config(noreplace) %{_sysconfdir}/sysconfig/zfs
+%config(noreplace) %{_sysconfdir}/bash_completion.d/zfs
+%config(noreplace) %{_sysconfdir}/bash_completion.d/zpool
 %{_sysconfdir}/zfs/vdev_id.conf*
 %ghost %{_sysconfdir}/%name/zpool.cache
 %dir %{_sysconfdir}/dfs
@@ -183,9 +187,8 @@ fi
 %{_sysconfdir}/zfs/zpool.d*
 %{_unitdir}/*.service
 %{_unitdir}/*.target
-#/lib/systemd/system-preset/50-zfs.preset
-#/lib/systemd/system/zfs-scrub-monthly@.timer
-#/lib/systemd/system/zfs-scrub-weekly@.timer
+%{_unitdir}/*.timer
+%{_unitdir}-preset/50-zfs.preset
 /lib/udev/*_id
 %{_udevrulesdir}/*.rules
 /usr/lib/dracut/modules.d/*
