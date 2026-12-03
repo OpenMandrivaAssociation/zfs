@@ -92,6 +92,8 @@ sed -i 's/\$SED -nri~/sed -nri~/' configure.ac
 #export CC=gcc
 #export CXX=g++
 #autoreconf
+# lld drops the zfs_tunables section that only the start and stop symbols reference.
+export LDFLAGS="$LDFLAGS -Wl,-z,nostart-stop-gc"
 %configure \
 	--sbindir=/sbin \
 	--libexecdir=%_libexecdir \
