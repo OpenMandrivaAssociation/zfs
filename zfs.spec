@@ -104,10 +104,11 @@ sed -i 's/\$SED -nri~/sed -nri~/' configure.ac
 	--disable-sysvinit \
 	--with-gnu-ld \
 	--disable-static
-%make_build
+# config/Substfiles.am calls $(RM). Current Automake does not define it.
+%make_build RM='rm -f'
 
 %install
-%make DESTDIR=%buildroot pkgdatadir=%_datadir/doc/%name-utils-%version/examples modulesloaddir=%_sysconfdir/modules-load.d install
+%make RM='rm -f' DESTDIR=%buildroot pkgdatadir=%_datadir/doc/%name-utils-%version/examples modulesloaddir=%_sysconfdir/modules-load.d install
 install -pDm0644 %SOURCE0 %kernel_srcdir/%name-%version.tar
 gzip %kernel_srcdir/%name-%version.tar
 mkdir -p %buildroot/%_lib
