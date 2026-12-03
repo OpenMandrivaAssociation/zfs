@@ -84,6 +84,9 @@ This package contains ZFS development files.
 %prep
 %autosetup -p1
 sed -i 's|datarootdir|libdir|' lib/libzfs/Makefile.am
+# config.status runs this header hook with SED unset, so the shell tries
+# to execute the sed flags as a command.
+sed -i 's/\$SED -nri~/sed -nri~/' configure.ac
 
 %build
 #export CC=gcc
