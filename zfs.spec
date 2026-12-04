@@ -194,7 +194,7 @@ fi
 /usr/lib/dracut/modules.d/*
  /usr/lib/systemd/system-generators/zfs-mount-generator
 %exclude /sbin/zed
-#/sbin/*
+/sbin/*
 %{_bindir}/*
 %{_datadir}/initramfs-tools/*
 %{_mandir}/man1/*
